@@ -15,7 +15,6 @@ Package Name and Usage
 **LXC** : Main Linux Container 
 **debootstrap**: Is necessary in order to build Debian-based containers 
 **libvirt**: will provide basic networking management, such us bridge, NAT and DHCP
-
 **lxc-templates**: Template scripts to create container of ubuntu, oracle Linux etc
 
 

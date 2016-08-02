@@ -47,9 +47,10 @@ lxc-ls -f
 
 ![] (https://cdn-images-1.medium.com/max/800/1*nHxNwJMtsEHc6DeI7TYnUw.png)
 
-#Stopping Container 
+#Stopping Container
 
 * lxc-stop -n <container name>
+
 ![] (https://cdn-images-1.medium.com/max/800/1*C3iqvlpCTsI13wqetRbKTw.png)
 
 * Connecting to container console

@@ -4,6 +4,7 @@
 
 The LXC commonly known as “operating system-level virtualization” or “OS Virtual Environments” containers differ from **hypervisor** level virtualization. The main difference is that the container model eliminates the hypervisor layer, redundant OS kernels, binaries, and libraries needed to typically run workloads in a VM.
 
+***
 
 ## Installing LXC in Fedora 24
 
@@ -12,10 +13,12 @@ The LXC commonly known as “operating system-level virtualization” or “OS V
 Package Name and Usage
 
 **LXC** : Main Linux Container
+
 **debootstrap**: Is necessary in order to build Debian-based containers
+
 **libvirt**: will provide basic networking management, such us bridge, NAT and DHCP.
+
 **lxc-templates**: Template scripts to create container of ubuntu, oracle Linux etc…
-***
 
 
 List of templates:

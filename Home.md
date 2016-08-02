@@ -226,19 +226,22 @@ Before lxc-copy container must be stopped else you will get error, check the exa
          clone failed
       
   Stopping Container "CN01" 
-         [root@gcpadman-laptop gcpadman]# lxc-stop -n CN01
+
+             [root@gcpadman-laptop gcpadman]# lxc-stop -n CN01
   
   Cloning/Copying CN01     
-         [root@gcpadman-laptop gcpadman]# lxc-copy -n CN01 -N CN02
+
+             [root@gcpadman-laptop gcpadman]# lxc-copy -n CN01 -N CN02
 
   Let us check list all containers 
-         [root@gcpadman-laptop gcpadman]# lxc-ls -f
-         NAME       STATE   AUTOSTART GROUPS IPV4                          IPV6 
-         CN01       STOPPED 0         -      -                             -    
-         CN02       STOPPED 0         -      -                             - <<<< Here we have our new clone CN01
-         guru       RUNNING 0         -      192.168.122.220, 192.168.122.224 -    
-         guru-clone STOPPED 0         -      -                             -    
-         guru01     STOPPED 0         -      -                             -    
+
+             [root@gcpadman-laptop gcpadman]# lxc-ls -f
+             NAME       STATE   AUTOSTART GROUPS IPV4                          IPV6 
+             CN01       STOPPED 0         -      -                             -    
+             CN02       STOPPED 0         -      -                             - <<<< Here we have our new clone CN01
+             guru       RUNNING 0         -      192.168.122.220, 192.168.122.224 -    
+             guru-clone STOPPED 0         -      -                             -    
+             guru01     STOPPED 0         -      -                             -    
 
 Note : Please read all the man pages. These commands are documented in man pages and has got detailed explanation. 
  

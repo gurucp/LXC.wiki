@@ -93,12 +93,13 @@ Edit the file /etc/lxc/default.conf and change the parameter ‘lxc.network.link
 
 * Listing all container 
 
-      [root@gcpadman-laptop gcpadman]# lxc-ls -f
-      NAME       STATE   AUTOSTART GROUPS IPV4                          IPV6 
-      CN01       STOPPED 0         -      -                             -    
-      guru       RUNNING 0         -      192.168.122.220, 192.168.122.224 -    
-      guru-clone STOPPED 0         -      -                             -    
-      guru01     RUNNING 0         -      192.168.122.2                 -    
+          [root@gcpadman-laptop gcpadman]# lxc-ls -f
+           NAME       STATE   AUTOSTART GROUPS IPV4                          IPV6 
+           CN01       STOPPED 0         -      -                             -    
+           guru       RUNNING 0         -      192.168.122.220, 192.168.122.224 -    
+           guru-clone STOPPED 0         -      -                             -    
+           guru01     RUNNING 0         -      192.168.122.2                 -    
+
 
 
 * Stopping Container

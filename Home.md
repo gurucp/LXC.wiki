@@ -90,19 +90,20 @@ Edit the file /etc/lxc/default.conf and change the parameter ‘lxc.network.link
 
 ##Container Administration
 
+
 * Listing all container 
 
-     [root@gcpadman-laptop gcpadman]# lxc-ls -f
-     NAME       STATE   AUTOSTART GROUPS IPV4                          IPV6 
-     CN01       STOPPED 0         -      -                             -    
-     guru       RUNNING 0         -      192.168.122.220, 192.168.122.224 -    
-     guru-clone STOPPED 0         -      -                             -    
-     guru01     RUNNING 0         -      192.168.122.2                 -    
+      [root@gcpadman-laptop gcpadman]# lxc-ls -f
+      NAME       STATE   AUTOSTART GROUPS IPV4                          IPV6 
+      CN01       STOPPED 0         -      -                             -    
+      guru       RUNNING 0         -      192.168.122.220, 192.168.122.224 -    
+      guru-clone STOPPED 0         -      -                             -    
+      guru01     RUNNING 0         -      192.168.122.2                 -    
 
 
 * Stopping Container
 
-    `lxc-stop -n <container name>`
+     lxc-stop -n <container name>
 
      [root@gcpadman-laptop gcpadman]# lxc-stop -n guru01
 
@@ -115,7 +116,9 @@ Edit the file /etc/lxc/default.conf and change the parameter ‘lxc.network.link
 
 
 * Starting and Connecting to container console
-  * Start Container 
+  
+* Start Container 
+
      lxc-start -n <Container Name> 
      
      [root@gcpadman-laptop gcpadman]# lxc-start -n CN01
@@ -126,7 +129,8 @@ Edit the file /etc/lxc/default.conf and change the parameter ‘lxc.network.link
      guru-clone STOPPED 0         -      -                             -    
      guru01     STOPPED 0         -      -                             -    
 
-  * Connect to Console
+* Connect to Console
+
      lxc-console -n <Container Name>
 
      [root@gcpadman-laptop gcpadman]# lxc-console -n CN01
@@ -137,6 +141,8 @@ Edit the file /etc/lxc/default.conf and change the parameter ‘lxc.network.link
 
 
 _Note: Use “Ctrl + a” followed by “q” to exit console_
+
+
 
 * Query information about a container
 
@@ -170,34 +176,38 @@ Apart from this you can try bellow query info options/switches;
 
 * In Linux/Unix world "top" command is one very useful tool for a lazy admin and yes container do have top like command to monitor the resource utilization by the container. 
 
-       [root@gcpadman-laptop gcpadman]#lxc-top
 
-       Container                   CPU          CPU          CPU          BlkIO        Mem       KMem
-       Name                       Used          Sys         User          Total       Used       Used
-       CN01                       0.98         0.64         0.29      168.00 KB    7.03 MB    2.86 MB
-       guru                       6.97         2.93         3.35       27.16 MB   44.71 MB    4.37 MB
-       TOTAL 2 of 2               7.96         3.57         3.64       27.32 MB   51.74 MB    7.23 MB
+         [root@gcpadman-laptop gcpadman]#lxc-top
+
+         Container                   CPU          CPU          CPU          BlkIO        Mem       KMem
+         Name                       Used          Sys         User          Total       Used       Used
+         CN01                       0.98         0.64         0.29      168.00 KB    7.03 MB    2.86 MB
+         guru                       6.97         2.93         3.35       27.16 MB   44.71 MB    4.37 MB
+         TOTAL 2 of 2               7.96         3.57         3.64       27.32 MB   51.74 MB    7.23 MB
+
 
 * Installing package in the Ubuntu container
 
-       root@guru:~# apt-get install screen
-       Reading package lists... Done
-       Building dependency tree       
-       Reading state information... Done
-       Suggested packages:
-       byobu
-       The following NEW packages will be installed:
-       screen
-       0 upgraded, 1 newly installed, 0 to remove and 0 not upgraded.
-       Need to get 611 kB of archives.
-       After this operation, 1,077 kB of additional disk space will be used.
-       Get:1 http://archive.ubuntu.com/ubuntu/ precise/main screen amd64 4.0.3-14ubuntu8 [611 kB]
-       Fetched 611 kB in 9s (63.0 kB/s)                                                                                                                                               
-       Selecting previously unselected package screen.
-       (Reading database ... 12702 files and directories currently installed.)
-       Unpacking screen (from .../screen_4.0.3-14ubuntu8_amd64.deb) ...
-       Processing triggers for ureadahead ...
-       Setting up screen (4.0.3-14ubuntu8) ...
+         root@guru:~# apt-get install screen
+         Reading package lists... Done
+         Building dependency tree       
+         Reading state information... Done
+         Suggested packages:
+         byobu
+         The following NEW packages will be installed:
+         screen
+         0 upgraded, 1 newly installed, 0 to remove and 0 not upgraded.
+         Need to get 611 kB of archives.
+         After this operation, 1,077 kB of additional disk space will be used.
+         Get:1 http://archive.ubuntu.com/ubuntu/ precise/main screen amd64 4.0.3-14ubuntu8 [611 kB]
+         Fetched 611 kB in 9s (63.0 kB/s)                                                                                                                                               
+         Selecting previously unselected package screen.
+         (Reading database ... 12702 files and directories currently installed.)
+         Unpacking screen (from .../screen_4.0.3-14ubuntu8_amd64.deb) ...
+         Processing triggers for ureadahead ...
+         Setting up screen (4.0.3-14ubuntu8) ...
+
+
 
 * Cloning Container 
 
@@ -205,24 +215,25 @@ lxc-copy  creates copies of existing containers. Copies can be complete clones o
 
 Before lxc-copy container must be stopped else you will get error, check the example below;
 
-      [root@gcpadman-laptop gcpadman]# lxc-copy -n CN01 -N CN02
-      lxc-copy: lxccontainer.c: do_lxcapi_clone: 3056 error: Original container (CN01) is running
-      clone failed
+
+         [root@gcpadman-laptop gcpadman]# lxc-copy -n CN01 -N CN02
+         lxc-copy: lxccontainer.c: do_lxcapi_clone: 3056 error: Original container (CN01) is running
+         clone failed
       
   Stopping Container "CN01" 
-      [root@gcpadman-laptop gcpadman]# lxc-stop -n CN01
+         [root@gcpadman-laptop gcpadman]# lxc-stop -n CN01
   
   Cloning/Copying CN01     
-      [root@gcpadman-laptop gcpadman]# lxc-copy -n CN01 -N CN02
+         [root@gcpadman-laptop gcpadman]# lxc-copy -n CN01 -N CN02
 
   Let us check list all containers 
-      [root@gcpadman-laptop gcpadman]# lxc-ls -f
-      NAME       STATE   AUTOSTART GROUPS IPV4                          IPV6 
-      CN01       STOPPED 0         -      -                             -    
-      CN02       STOPPED 0         -      -                             -       <<<< Here we have our new clone CN01
-      guru       RUNNING 0         -      192.168.122.220, 192.168.122.224 -    
-      guru-clone STOPPED 0         -      -                             -    
-      guru01     STOPPED 0         -      -                             -    
+         [root@gcpadman-laptop gcpadman]# lxc-ls -f
+         NAME       STATE   AUTOSTART GROUPS IPV4                          IPV6 
+         CN01       STOPPED 0         -      -                             -    
+         CN02       STOPPED 0         -      -                             - <<<< Here we have our new clone CN01
+         guru       RUNNING 0         -      192.168.122.220, 192.168.122.224 -    
+         guru-clone STOPPED 0         -      -                             -    
+         guru01     STOPPED 0         -      -                             -    
 
 Note : Please read all the man pages. These commands are documented in man pages and has got detailed explanation. 
  
@@ -235,16 +246,16 @@ Note : Please read all the man pages. These commands are documented in man pages
 
    * Generating load in the CN01 using stress 
      
-     root@CN01:~# stress --vm 2 --vm-bytes 1G --timeout 1000s 
-     stress: info: [1755] dispatching hogs: 0 cpu, 0 io, 2 vm, 0 hdd
+       root@CN01:~# stress --vm 2 --vm-bytes 1G --timeout 1000s 
+       stress: info: [1755] dispatching hogs: 0 cpu, 0 io, 2 vm, 0 hdd
    
    * Check the Memory usage using lxc-info command as below;
 
-     [root@gcpadman-laptop ~]# lxc-info -n CN01 -S
-     CPU use:        1133.56 seconds
-     BlkIO use:      16.61 GiB
-     Memory use:     1.34 GiB   <Now our stress program is using more then 1GB of memory.
-     KMem use:       3.99 MiB
+       [root@gcpadman-laptop ~]# lxc-info -n CN01 -S
+       CPU use:        1133.56 seconds
+       BlkIO use:      16.61 GiB
+       Memory use:     1.34 GiB   <Now our stress program is using more then 1GB of memory.
+       KMem use:       3.99 MiB
        Link:           vethGX80CP
        TX bytes:      125.60 KiB
        RX bytes:      254.10 KiB
@@ -252,7 +263,7 @@ Note : Please read all the man pages. These commands are documented in man pages
 
   * Now let us limit the memory resource to 500MB for the container CN1 
 
-     [root@gcpadman-laptop ~]# lxc-cgroup -n CN01 memory.limit_in_bytes 500M
+       [root@gcpadman-laptop ~]# lxc-cgroup -n CN01 memory.limit_in_bytes 500M
 
 Note: I was not able to limit the resource when my application was already using 1+gb of memory and I had to stop my stress program. I was getting below error 
 

@@ -60,8 +60,8 @@ lxc-console -n <Container Name>
 _Note: Use “Ctrl + a” followed by “q” to exit console_
 
 * Query information about a container
-
 lxc-info -n <Container Name>
+
 ![] (https://cdn-images-1.medium.com/max/800/1*roecF0hNnPUypMeU1B8boA.png)
 
 

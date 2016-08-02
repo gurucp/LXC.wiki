@@ -244,7 +244,9 @@ Before lxc-copy container must be stopped else you will get error, check the exa
              guru01     STOPPED 0         -      -                             -    
 
 Note : Please read all the man pages. These commands are documented in man pages and has got detailed explanation. 
- 
+
+##Cgroup 
+
 * Now, let us learn how to define resource to LXC like what we use to do in Virtualbox, XEN and KVM
   In case of LXC it is managed using **cgroups**. 
 
@@ -254,49 +256,49 @@ Note : Please read all the man pages. These commands are documented in man pages
 
    * Generating load in the CN01 using stress 
      
-       root@CN01:~# stress --vm 2 --vm-bytes 1G --timeout 1000s 
-       stress: info: [1755] dispatching hogs: 0 cpu, 0 io, 2 vm, 0 hdd
+            root@CN01:~# stress --vm 2 --vm-bytes 1G --timeout 1000s 
+            stress: info: [1755] dispatching hogs: 0 cpu, 0 io, 2 vm, 0 hdd
    
    * Check the Memory usage using lxc-info command as below;
 
-       [root@gcpadman-laptop ~]# lxc-info -n CN01 -S
-       CPU use:        1133.56 seconds
-       BlkIO use:      16.61 GiB
-       Memory use:     1.34 GiB   <Now our stress program is using more then 1GB of memory.
-       KMem use:       3.99 MiB
-       Link:           vethGX80CP
-       TX bytes:      125.60 KiB
-       RX bytes:      254.10 KiB
-       Total bytes:   379.70 KiB
+            [root@gcpadman-laptop ~]# lxc-info -n CN01 -S
+            CPU use:        1133.56 seconds
+            BlkIO use:      16.61 GiB
+            Memory use:     1.34 GiB   <Now our stress program is using more then 1GB of memory.
+            KMem use:       3.99 MiB
+            Link:           vethGX80CP
+            TX bytes:      125.60 KiB
+            RX bytes:      254.10 KiB
+            Total bytes:   379.70 KiB
 
   * Now let us limit the memory resource to 500MB for the container CN1 
 
-       [root@gcpadman-laptop ~]# lxc-cgroup -n CN01 memory.limit_in_bytes 500M
+            [root@gcpadman-laptop ~]# lxc-cgroup -n CN01 memory.limit_in_bytes 500M
 
 Note: I was not able to limit the resource when my application was already using 1+gb of memory and I had to stop my stress program. I was getting below error 
 
-      [root@gcpadman-laptop ~]# lxc-cgroup -n CN01 memory.limit_in_bytes 500M
-      lxc-cgroup: lxc_cgroup.c: main: 103 failed to assign '500M' value to 'memory.limit_in_bytes' for 'CN01'
+            [root@gcpadman-laptop ~]# lxc-cgroup -n CN01 memory.limit_in_bytes 500M
+            lxc-cgroup: lxc_cgroup.c: main: 103 failed to assign '500M' value to 'memory.limit_in_bytes' for 'CN01'
 
 Now I have started "stress" in CN01 and let us check memory usage;
 
-      [root@gcpadman-laptop ~]# lxc-info  -n CN01 -S
-      CPU use:        1515.58 seconds
-      BlkIO use:      29.19 GiB
-      Memory use:     499.93 MiB 
-      KMem use:       3.82 MiB
-       Link:           vethGX80CP
-       TX bytes:      126.46 KiB
-       RX bytes:      268.13 KiB
-       Total bytes:   394.59 KiB
+            [root@gcpadman-laptop ~]# lxc-info  -n CN01 -S
+            CPU use:        1515.58 seconds
+            BlkIO use:      29.19 GiB
+            Memory use:     499.93 MiB 
+            KMem use:       3.82 MiB
+            Link:           vethGX80CP
+            TX bytes:      126.46 KiB
+            RX bytes:      268.13 KiB
+            Total bytes:   394.59 KiB
   
 Now memory usage has been limited to 500MB even if stress program is running to consume 1GB memory.
 
   *  All these information is in /sys fs of the controller. Please do some research;
 
-      [root@gcpadman-laptop lxc]# ls -l  /sys/fs/cgroup/memory/lxc | grep ^d
-      drwxr-xr-x 2 root root 0 Aug  2 20:10 CN01
-      drwxr-xr-x 2 root root 0 Aug  2 20:10 guru
+            [root@gcpadman-laptop lxc]# ls -l  /sys/fs/cgroup/memory/lxc | grep ^d
+            drwxr-xr-x 2 root root 0 Aug  2 20:10 CN01
+            drwxr-xr-x 2 root root 0 Aug  2 20:10 guru
    
 ##Note: Carefully check the path in the "ls -l". "Cgroup and Memory" in the sys filesystem. We are checking memory!!
 
@@ -305,20 +307,24 @@ Now memory usage has been limited to 500MB even if stress program is running to 
 
      I hope one who is reading this doc can understand simple code below;
      
-     [root@gcpadman-laptop CN01]# ls -l memory.usage_in_bytes
-     -r--r--r-- 1 root root 0 Aug  2 19:54 memory.usage_in_bytes
+            [root@gcpadman-laptop CN01]# ls -l memory.usage_in_bytes
+            -r--r--r-- 1 root root 0 Aug  2 19:54 memory.usage_in_bytes
     
      Let me give you memory usage o/p in MB;
-     [root@gcpadman-laptop CN01]# echo "`cat memory.usage_in_bytes`/1024/1024" | bc
-     499
+
+            [root@gcpadman-laptop CN01]# echo "`cat memory.usage_in_bytes`/1024/1024" | bc
+            499
 
      Let us check the hard limit file;
-     [root@gcpadman-laptop CN01]# ls -l | grep memory.limit
-     -rw-r--r-- 1 root root 0 Aug  2 20:04 memory.limit_in_bytes
+
+
+            [root@gcpadman-laptop CN01]# ls -l | grep memory.limit
+            -rw-r--r-- 1 root root 0 Aug  2 20:04 memory.limit_in_bytes
 
      Our limit is 500MB
-     [root@gcpadman-laptop CN01]# echo "`cat memory.limit_in_bytes`/1024/1024" | bc
-     500
+
+            [root@gcpadman-laptop CN01]# echo "`cat memory.limit_in_bytes`/1024/1024" | bc
+            500
 
      
 

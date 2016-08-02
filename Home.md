@@ -17,13 +17,13 @@ List of templates:
 
 ## Installing:
 
-#dnf install lxc lxc-templates lxc-extra debootstrap libvirt
+* dnf install lxc lxc-templates lxc-extra debootstrap libvirt
 
 ![](https://cdn-images-1.medium.com/max/800/1*me0I9bL0YQ0rnnh6jXKibg.png)
 
 ##Start “libvirtd” service:
 
-#systemctl list-unit-files | grep libvirtd
+* systemctl list-unit-files | grep libvirtd
 Configure network bridge:
 Edit the file /etc/lxc/default.conf and change the parameter ‘lxc.network.link’ from ‘lxcbr0’ to ‘virbr0’:
 [root@gcpadman-laptop ~]# cat /etc/lxc/default.conf

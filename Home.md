@@ -104,64 +104,68 @@ Edit the file /etc/lxc/default.conf and change the parameter ‘lxc.network.link
 
 * Stopping Container
 
-     lxc-stop -n <container name>
+           lxc-stop -n <container name>
 
-     [root@gcpadman-laptop gcpadman]# lxc-stop -n guru01
+           [root@gcpadman-laptop gcpadman]# lxc-stop -n guru01
 
-     [root@gcpadman-laptop gcpadman]# lxc-ls -f
-     NAME       STATE   AUTOSTART GROUPS IPV4                          IPV6 
-     CN01       STOPPED 0         -      -                             -    
-     guru       RUNNING 0         -      10.39.48.168, 192.168.122.224 -    
-     guru-clone STOPPED 0         -      -                             -    
-     guru01     STOPPED 0         -      -                             -    <<< This Container is stopped 
+           [root@gcpadman-laptop gcpadman]# lxc-ls -f
+           NAME       STATE   AUTOSTART GROUPS IPV4                          IPV6 
+           CN01       STOPPED 0         -      -                             -    
+           guru       RUNNING 0         -      10.39.48.168, 192.168.122.224 -    
+           guru-clone STOPPED 0         -      -                             -    
+           guru01     STOPPED 0         -      -                             -   <<< This Container is stopped 
 
 
 * Starting and Connecting to container console
   
 * Start Container 
 
-     lxc-start -n <Container Name> 
+           lxc-start -n <Container Name> 
      
-     [root@gcpadman-laptop gcpadman]# lxc-start -n CN01
-     [root@gcpadman-laptop gcpadman]# lxc-ls -f
-     NAME       STATE   AUTOSTART GROUPS IPV4                          IPV6 
-     CN01       RUNNING 0         -      192.168.122.65                -    
-     guru       RUNNING 0         -      192.168.122.220, 192.168.122.224 -    
-     guru-clone STOPPED 0         -      -                             -    
-     guru01     STOPPED 0         -      -                             -    
+           [root@gcpadman-laptop gcpadman]# lxc-start -n CN01
+           [root@gcpadman-laptop gcpadman]# lxc-ls -f
+           NAME       STATE   AUTOSTART GROUPS IPV4                          IPV6 
+           CN01       RUNNING 0         -      192.168.122.65                -    
+           guru       RUNNING 0         -      192.168.122.220, 192.168.122.224 -    
+           guru-clone STOPPED 0         -      -                             -    
+           guru01     STOPPED 0         -      -                             -    
 
 * Connect to Console
 
-     lxc-console -n <Container Name>
+           lxc-console -n <Container Name>
 
-     [root@gcpadman-laptop gcpadman]# lxc-console -n CN01
-     Connected to tty 1
+           [root@gcpadman-laptop gcpadman]# lxc-console -n CN01
+           Connected to tty 1
                  Type <Ctrl+a q> to exit the console, <Ctrl+a Ctrl+a> to enter Ctrl+a itself
-     Ubuntu 12.04.5 LTS CN01 tty1
-     CN01 login: 
+           Ubuntu 12.04.5 LTS CN01 tty1
+           CN01 login: 
+
 
 
 _Note: Use “Ctrl + a” followed by “q” to exit console_
 
 
 
+
+
 * Query information about a container
 
-        lxc-info -n <Container Name>
+
+            lxc-info -n <Container Name>
      
-        [root@gcpadman-laptop gcpadman]# lxc-info -n CN01
-        Name:           CN01
-        State:          RUNNING
-        PID:            9969
-        IP:             192.168.122.65
-        CPU use:        0.96 seconds
-        BlkIO use:      168.00 KiB
-        Memory use:     6.88 MiB
-        KMem use:       2.78 MiB
-        Link:           vethLRS3UE
-        TX bytes:      4.02 KiB
-        RX bytes:      65.04 KiB
-        Total bytes:   69.05 KiB
+            [root@gcpadman-laptop gcpadman]# lxc-info -n CN01
+            Name:           CN01
+            State:          RUNNING
+            PID:            9969
+            IP:             192.168.122.65
+            CPU use:        0.96 seconds
+            BlkIO use:      168.00 KiB
+            Memory use:     6.88 MiB
+            KMem use:       2.78 MiB
+            Link:           vethLRS3UE
+            TX bytes:      4.02 KiB
+            RX bytes:      65.04 KiB
+            Total bytes:   69.05 KiB
 
 Apart from this you can try bellow query info options/switches;
 

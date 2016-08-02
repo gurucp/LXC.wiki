@@ -24,7 +24,9 @@ List of templates:
 ##Start “libvirtd” service:
 
 * systemctl list-unit-files | grep libvirtd
-Configure network bridge:
+
+##Configure network bridge:
+
 Edit the file /etc/lxc/default.conf and change the parameter ‘lxc.network.link’ from ‘lxcbr0’ to ‘virbr0’:
 [root@gcpadman-laptop ~]# cat /etc/lxc/default.conf
 lxc.network.type = veth
@@ -32,36 +34,37 @@ lxc.network.link = virbr0 (By default it will be
 lxc.network.flags = up
 lxc.network.hwaddr = 00:16:3e:xx:xx:xx
 
-#Creating container
+##Creating container
 
 lxc-create -n container_name -t container_template <Release can be specifed>
 lxc-create -n guru -t ubuntu
 
 ![](https://cdn-images-1.medium.com/max/800/1*BTEd1JEBkMH_fyE5Q9qIYQ.png)
 
-#Container Administration
+##Container Administration
 
 * Listing all container 
 
-lxc-ls -f
+  `lxc-ls -f`
 
 ![] (https://cdn-images-1.medium.com/max/800/1*nHxNwJMtsEHc6DeI7TYnUw.png)
 
-#Stopping Container
+* Stopping Container
 
-* lxc-stop -n <container name>
+  `lxc-stop -n <container name>`
 
 ![] (https://cdn-images-1.medium.com/max/800/1*C3iqvlpCTsI13wqetRbKTw.png)
 
 * Connecting to container console
-lxc-console -n <Container Name>
+
+   `lxc-console -n <Container Name>`
 
 ![] (https://cdn-images-1.medium.com/max/800/1*5wD8QOh5rBU6Nn8Atnqlpw.png)
 
 _Note: Use “Ctrl + a” followed by “q” to exit console_
 
 * Query information about a container
-lxc-info -n <Container Name>
+   `lxc-info -n <Container Name>`
 
 ![] (https://cdn-images-1.medium.com/max/800/1*roecF0hNnPUypMeU1B8boA.png)
 

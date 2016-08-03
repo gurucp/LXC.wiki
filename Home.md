@@ -5,7 +5,7 @@ LXC (LinuX Containers) is a OS-level virtualization technology that allows creat
 Docker, previously called dotCloud, was started as a side project and only open-sourced in 2013. It is really an extension of LXC’s capabilities. This it achieves using a high-level API that provides a lightweight virtualization solution to run processes in isolation. Docker is developed in the Go language and utilizes LXC, cgroups, and the Linux kernel itself. Since it’s based on LXC, a Docker container does not include a separate operating system; instead it relies on the operating system’s own functionality as provided by the underlying infrastructure. So Docker acts as a portable container engine, packaging the application and all its dependencies in a virtual container that can run on any Linux server.
 
 What is the difference between VM like XEN, KVM, VMware etc..? 
-XEN, KVM, VMware etc.. needs hypervisor whereas LXC do not use any hypervisor which reduce the footprint of LXC. Deployment time for LXC is very very less as compared to VM. We can go on and on ..But as an administrator now you know you need less resource and time to run a LXC container. So that is a good news and after reading above explanation about docker, sys admin should be more interested in learning container as compared to docker :+1:   
+XEN, KVM, VMware etc.. needs hypervisor whereas LXC do not use any hypervisor which reduce the footprint of LXC. Deployment time for LXC is very very less as compared to VM. We can go on and on ..But as an administrator now you know you need less resource and time to run a LXC container. So that is a good news and after reading above explanation about docker, sys admin should be more interested in learning container as compared to docker :+1:
 
      #docker run bash
 This means you will run one application. Normally docker will not have init/upstart available...
@@ -229,7 +229,7 @@ Before lxc-copy container must be stopped else you will get error, check the exa
 
              [root@gcpadman-laptop gcpadman]# lxc-stop -n CN01
   
-  Cloning/Copying CN01     
+  Cloning/Copying CN01
 
              [root@gcpadman-laptop gcpadman]# lxc-copy -n CN01 -N CN02
 
@@ -248,6 +248,7 @@ Note : Please read all the man pages. These commands are documented in man pages
 ##Cgroup 
 
 * Now, let us learn how to define resource to LXC like what we use to do in Virtualbox, XEN and KVM
+
   In case of LXC it is managed using **cgroups**. 
 
   Cgroup can be used to limit container memory limits, cpu usage in terms of cores and shares, and swap file usage.
@@ -325,6 +326,176 @@ Now memory usage has been limited to 500MB even if stress program is running to 
 
             [root@gcpadman-laptop CN01]# echo "`cat memory.limit_in_bytes`/1024/1024" | bc
             500
+
+
+   * CPU resource management using cgroups
+
+    Display the CPU cores to a container 
+  
+            [root@gcpadman-laptop ~]# lxc-cgroup -n CN01 cpuset.cpus
+            0-3
+    
+    To restrict a container to cores 0 and 1, you would enter a command such as the following:
+     
+            [root@gcpadman-laptop ~]# lxc-cgroup -n CN01 cpuset.cpus 0,1
+            [root@gcpadman-laptop ~]# lxc-cgroup -n CN01 cpuset.cpus
+            0-1
+
+    To change a container's share of CPU time and block I/O access, you would enter:
+   
+            [root@gcpadman-laptop ~]# lxc-cgroup -n CN01 cpu.shares 10
+            [root@gcpadman-laptop ~]# lxc-cgroup -n CN01 blkio.weight 500
+            [root@gcpadman-laptop ~]# lxc-cgroup -n CN01 cpu.shares
+            10
+            [root@gcpadman-laptop ~]# lxc-cgroup -n CN01 blkio.weight 
+            500
+
+###Note:
+
+These shares are not linked to any physical quantity but instead just represent relative allocations of CPU resources, meaning a container with more shares gets higher CPU access priority. The numbers used are completely arbitrary though, so giving one container 10 and another 20 is the same as giving them 1000 and 2000 respectively, as all it tells us is that the second container has twice the CPU share priority. Just ensure you are consistent with your scale between containers.
+
+Once you've changed the cgroup limits in the config file, you'll need to shutdown and restart the container for the changes to take effect.
+
+
+For demonstration purpose I am going to use two Containers WWW-Production and WWW-Development. The WWW-Production server should be given more 
+resource as compared to WWW-Development. Let us try to achieve this and do some load test :) 
+
+      Both the container are running 
+
+          [root@gcpadman-laptop ~]# lxc-ls -f | grep WWW
+          WWW-Development RUNNING 0         -      192.168.122.176 -    
+          WWW-Production  RUNNING 0         -      192.168.122.200 -    
+
+      Running above stress command on both the containers. Both are using same amount of CPU and we do not want that. We like to give more CPU share to production Container
+
+          Container                   CPU          CPU          CPU          BlkIO        Mem       KMem
+          Name                       Used          Sys         User          Total       Used       Used
+          WWW-Development          236.63        69.91       166.96      137.17 MB  270.98 MB    3.36 MB
+          WWW-Production           245.08        72.51       173.31      141.26 MB    1.24 GB    3.32 MB
+          TOTAL 2 of 2             481.71       142.42       340.27      278.43 MB    1.51 GB    6.68 MB
+ 
+
+      No let us assign core 0 to Dev and core 0 to 3 to Production Container
+
+          [root@gcpadman-laptop lxc]#lxc-cgroup -n WWW-Production cpuset.cpus 0,3
+          [root@gcpadman-laptop lxc]#lxc-cgroup -n WWW-Development cpuset.cpus 0
+          
+          [root@gcpadman-laptop lxc]# lxc-cgroup -n WWW-Production cpuset.cpus 
+          0,3
+          
+          [root@gcpadman-laptop lxc]# lxc-cgroup -n WWW-Development cpuset.cpus
+          0
+
+
+      Set the CPU share 
+
+          [root@gcpadman-laptop lxc]# lxc-cgroup -n WWW-Production cpu.shares 20 
+          [root@gcpadman-laptop lxc]# lxc-cgroup -n WWW-Development cpu.shares 5
+          
+          [root@gcpadman-laptop lxc]# lxc-cgroup -n WWW-Production cpu.shares 
+          20
+          
+          [root@gcpadman-laptop lxc]# lxc-cgroup -n WWW-Development cpu.shares 
+          5
+      
+      Set block IP usage: 
+
+          [root@gcpadman-laptop lxc]# lxc-cgroup -n WWW-Production blkio.weight 100
+          [root@gcpadman-laptop lxc]# lxc-cgroup -n WWW-Production blkio.weight
+          100 
+
+        
+          [root@gcpadman-laptop lxc]# lxc-cgroup -n WWW-Development blkio.weight 50
+          [root@gcpadman-laptop lxc]# lxc-cgroup -n WWW-Development blkio.weight 
+          50
+
+
+      Check the resource usage: 
+        
+      I am trying to run process with 4 core which is failing in WWW-Development which was running before. Now it can only run with 1 core;
+
+         ubuntu@WWW-Development:~$ stress --cpu 4 --vm 2 --vm-bytes 1G --timeout 10000s
+         stress: info: [1729] dispatching hogs: 4 cpu, 0 io, 2 vm, 0 hdd
+         stress: FAIL: [1729] (416) <-- worker 1733 got signal 9
+         stress: WARN: [1729] (418) now reaping child worker processes
+         stress: FAIL: [1729] (452) failed run completed in 40s
+
+         
+      Resource Usage:
+   
+##After
+         
+         Container                   CPU          CPU          CPU          BlkIO        Mem       KMem
+         Name                       Used          Sys         User          Total       Used       Used
+         WWW-Development         2649.48       770.02      1873.10        8.71 GB  299.97 MB    4.19 MB
+         WWW-Production          3730.94      1101.96      2640.60      142.44 MB    1.07 GB    3.32 MB
+         TOTAL 2 of 2            6380.42      1871.98      4513.70        8.85 GB    1.37 GB    7.52 MB
+
+##Before 
+     
+         Container                   CPU          CPU          CPU          BlkIO        Mem       KMem
+          Name                       Used          Sys         User          Total       Used       Used
+          WWW-Development          236.63        69.91       166.96      137.17 MB  270.98 MB    3.36 MB
+          WWW-Production           245.08        72.51       173.31      141.26 MB    1.24 GB    3.32 MB
+          TOTAL 2 of 2             481.71       142.42       340.27      278.43 MB    1.51 GB    6.68 MB
+      
+
+###Note: 
+
+       Do not consider numbers between before and after results. Compare amount of %usage difference between tow outputs. There is a huge difference in Block IO and I have limited the memory to WWW-Development 
+
+
+   * Container Autostart 
+
+     To Auto Start a Linux Container after system reboot the below parameter will have to be added to "config" file under /var/lib/lxc/< "Container Name" >/ directory as below;
+
+          [root@gcpadman-laptop WWW-Production]# grep start config 
+          lxc.start.auto = 1
+          lxc.start.delay = 10
+
+          [root@gcpadman-laptop WWW-Production]# pwd
+          /var/lib/lxc/WWW-Production
+
+
+
+   * Passing devices to a running container
+
+           Adding sdb1 (My USB drive on the controller)
+	    
+           - You do not see any sdb1 block special chr file in /dev  	
+           
+           root@CN01:~# ls -l /dev/sdb1 
+           ls: cannot access /dev/sdb1: No such file or directory
+
+
+           - Now let me attach my USB device sdb1 to container CN01 from controller node;
+
+           [root@gcpadman-laptop lib]# lxc-device -n CN01 add  /dev/sdb1 
+           [root@gcpadman-laptop lib]# echo $?
+           0
+
+           - Check availabality of sdb1 in CN01
+           
+           root@CN01:~# ls -l /dev/sdb1 
+           brw-r----- 1 root root 8, 17 Aug  3 14:29 /dev/sdb1
+  
+           root@CN01:~# mount /dev/sdb1 /mnt
+           root@CN01:~# df -hP /mnt
+           Filesystem      Size  Used Avail Use% Mounted on
+           /dev/sdb1       3.8G   11M  3.8G   1% /mnt
+
+
+                    
+            
+
+   * Static DHCP IP to the guest 
+
+   
+   * btrfs and LXC
+
+
+   	
+
 
      
 

@@ -1,11 +1,11 @@
 # Introduction Linux Container
 
-LXC (LinuX Containers) is a OS-level virtualization technology that allows creation and running of multiple isolated Linux virtual environments (VE) on a single control host. These isolation levels or containers can be used to either sandbox specific applications, or to emulate an entirely new host. LXC uses Linux’s cgroups functionality, which was introduced in version 2.6.24 to allow the host CPU to better partition memory allocation into isolation levels called namespaces . Note that a VE is distinct from a virtual machine (VM), as we will see below.
+LXC (Linux Containers) is an OS-level virtualization technology that allows creation and running of multiple isolated Linux virtual environments (VE) on a single control host. These isolation levels or containers can be used to either sandbox specific applications, or to emulate an entirely new host. LXC uses Linux’s cgroups functionality, which was introduced in version 2.6.24 to allow the host CPU to better partition memory allocation into isolation levels called namespaces. Note that a VE is distinct from a virtual machine (VM), as we will see below.
 
-Docker, previously called dotCloud, was started as a side project and only open-sourced in 2013. It is really an extension of LXC’s capabilities. This it achieves using a high-level API that provides a lightweight virtualization solution to run processes in isolation. Docker is developed in the Go language and utilizes LXC, cgroups, and the Linux kernel itself. Since it’s based on LXC, a Docker container does not include a separate operating system; instead it relies on the operating system’s own functionality as provided by the underlying infrastructure. So Docker acts as a portable container engine, packaging the application and all its dependencies in a virtual container that can run on any Linux server.
+Docker, previously called dotCloud, was started as a side project and only open-sourced in 2013. It is really an extension of LXC’s capabilities. This it achieves using a high-level API that provides a lightweight virtualization solution to run processes in isolation. Docker is developed in the Go language and utilizes LXC, cgroups, and the Linux kernel itself. Since it’s based on LXC, a Docker container does not include a separate operating system; instead, it relies on the operating system’s own functionality as provided by the underlying infrastructure. So Docker acts as a portable container engine, packaging the application and all its dependencies in a virtual container that can run on any Linux server.
 
 What is the difference between VM like XEN, KVM, VMware etc..? 
-XEN, KVM, VMware etc.. needs hypervisor whereas LXC do not use any hypervisor which reduce the footprint of LXC. Deployment time for LXC is very very less as compared to VM. We can go on and on ..But as an administrator now you know you need less resource and time to run a LXC container. So that is a good news and after reading above explanation about docker, sys admin should be more interested in learning container as compared to docker :+1:
+XEN, KVM, VMware etc.. need hypervisor whereas LXC do not use any hypervisor which reduces the footprint of LXC. Deployment time for LXC is very very less as compared to VM. We can go on and on ..But as an administrator now you know you need less resource and time to run an LXC container. So that is a good news and after reading above explanation about docker, sysadmin should be more interested in learning container as compared to docker :+1:
 
      #docker run bash
 This means you will run one application. Normally docker will not have init/upstart available...
@@ -303,7 +303,7 @@ Now memory usage has been limited to 500MB even if stress program is running to 
    
 ##Note: Carefully check the path in the "ls -l". "Cgroup and Memory" in the sys filesystem. We are checking memory!!
 
-   * There are two directory "CN01" and "guru". These are the two containers running currently on my laptop. 
+   * There are two directories "CN01" and "guru". These are the two containers running currently on my laptop. 
      Let us go inside and do some research 
 
      I hope one who is reading this doc can understand simple code below;
@@ -357,8 +357,7 @@ These shares are not linked to any physical quantity but instead just represent 
 Once you've changed the cgroup limits in the config file, you'll need to shutdown and restart the container for the changes to take effect.
 
 
-For demonstration purpose I am going to use two Containers WWW-Production and WWW-Development. The WWW-Production server should be given more 
-resource as compared to WWW-Development. Let us try to achieve this and do some load test :) 
+For demonstration purpose, I am going to use two Containers WWW-Production and WWW-Development. The WWW-Production server should be given more resource as compared to WWW-Development. Let us try to achieve this and do some load test :) 
 
       Both the container are running 
 
@@ -412,7 +411,7 @@ resource as compared to WWW-Development. Let us try to achieve this and do some 
 
       Check the resource usage: 
         
-      I am trying to run process with 4 core which is failing in WWW-Development which was running before. Now it can only run with 1 core;
+      I am trying to run the process with 4 core which is failing in WWW-Development which was running before. Now it can only run with 1 core;
 
          ubuntu@WWW-Development:~$ stress --cpu 4 --vm 2 --vm-bytes 1G --timeout 10000s
          stress: info: [1729] dispatching hogs: 4 cpu, 0 io, 2 vm, 0 hdd

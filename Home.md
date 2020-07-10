@@ -1,11 +1,11 @@
-# Introduction Linux Container
+# Introduction to Linux Container
 
-LXC (Linux Containers) is an OS-level virtualization technology that allows creation and running of multiple isolated Linux virtual environments (VE) on a single control host. These isolation levels or containers can be used to either sandbox specific applications, or to emulate an entirely new host. LXC uses Linux’s cgroups functionality, which was introduced in version 2.6.24 to allow the host CPU to better partition memory allocation into isolation levels called namespaces. Note that a VE is distinct from a virtual machine (VM), as we will see below.
+LXC (Linux Containers) is an OS-level virtualization technology that allows the creation and running of multiple isolated Linux virtual environments (VE) on a single control host. These isolation levels or containers can be used to either sandbox specific applications, or to emulate an entirely new host. LXC uses Linux’s cgroups functionality, which was introduced in version 2.6.24 to allow the host CPU to better partition memory allocation into isolation levels called namespaces. Note that a VE is distinct from a virtual machine (VM), as we will see below.
 
 Docker, previously called dotCloud, was started as a side project and only open-sourced in 2013. It is really an extension of LXC’s capabilities. This it achieves using a high-level API that provides a lightweight virtualization solution to run processes in isolation. Docker is developed in the Go language and utilizes LXC, cgroups, and the Linux kernel itself. Since it’s based on LXC, a Docker container does not include a separate operating system; instead, it relies on the operating system’s own functionality as provided by the underlying infrastructure. So Docker acts as a portable container engine, packaging the application and all its dependencies in a virtual container that can run on any Linux server.
 
-What is the difference between VM like XEN, KVM, VMware etc..? 
-XEN, KVM, VMware etc.. need hypervisor whereas LXC do not use any hypervisor which reduces the footprint of LXC. Deployment time for LXC is very very less as compared to VM. We can go on and on ..But as an administrator now you know you need less resource and time to run an LXC container. So that is a good news and after reading above explanation about docker, sysadmin should be more interested in learning container as compared to docker :+1:
+What is the difference between VM like XEN, KVM, VMware, etc..? 
+XEN, KVM, VMware, etc.. need hypervisor whereas LXC do not use any hypervisor which reduces the footprint of LXC. Deployment time for LXC is very very less as compared to VM. We can go on and on ..But as an administrator now you know you need less resources and time to run an LXC container. So that is good news and after reading the above explanation about docker, sysadmin should be more interested in learning container as compared to docker :+1:
 
      #docker run bash
 This means you will run one application. Normally docker will not have init/upstart available...
@@ -20,7 +20,7 @@ Package Name and Usage
 **LXC** : Main Linux Container 
 **debootstrap**: Is necessary in order to build Debian-based containers 
 **libvirt**: will provide basic networking management, such us bridge, NAT and DHCP
-**lxc-templates**: Template scripts to create container of ubuntu, oracle Linux etc
+**lxc-templates**: Template scripts to create a container of ubuntu, oracle Linux, etc
 
 
 List of templates:
@@ -167,19 +167,19 @@ _Note: Use “Ctrl + a” followed by “q” to exit console_
             RX bytes:      65.04 KiB
             Total bytes:   69.05 KiB
 
-Apart from this you can try bellow query info options/switches;
+Apart from this, you can try bellow query info options/switches;
 
 
        Options :
        -n, --name=NAME       NAME of the container
-       -c, --config=KEY      show configuration variable KEY from running container
+       -c, --config=KEY      show configuration variable KEY from a running container
        -i, --ips             shows the IP addresses
        -p, --pid             shows the process id of the init container
        -S, --stats           shows usage stats
        -H, --no-humanize     shows stats as raw numbers, not humanized
        -s, --state           shows the state of the container
 
-* In Linux/Unix world "top" command is one very useful tool for a lazy admin and yes container do have top like command to monitor the resource utilization by the container. 
+* In Linux/Unix world "top" command is one very useful tool for a lazy admin and yes container does have a top like command to monitor the resource utilization by the container. 
 
 
          [root@gcpadman-laptop gcpadman]#lxc-top
@@ -216,9 +216,9 @@ Apart from this you can try bellow query info options/switches;
 
 * Cloning Container 
 
-lxc-copy  creates copies of existing containers. Copies can be complete clones of the original container. In this case the whole root filesystem of the container is simply copied to the new container. Or they can be snapshots, i.e. small copy-on-write copies of the original container. In this case the specified backing  storage for the copy must support snapshots. This currently includes aufs, btrfs, lvm (lvm devices do not support snapshots of snapshots.), overlay, and zfs.
+lxc-copy creates copies of existing containers. Copies can be complete clones of the original container. In this case, the whole root filesystem of the container is simply copied to the new container. Or they can be snapshots, i.e. small copy-on-write copies of the original container. In this case, the specified backing storage for the copy must support snapshots. This currently includes aufs, btrfs, lvm (lvm devices do not support snapshots of snapshots.), overlay, and zfs.
 
-Before lxc-copy container must be stopped else you will get error, check the example below;
+Before lxc-copy container must be stopped else you will get an error, check the example below;
 
 
          [root@gcpadman-laptop gcpadman]# lxc-copy -n CN01 -N CN02
@@ -233,7 +233,7 @@ Before lxc-copy container must be stopped else you will get error, check the exa
 
              [root@gcpadman-laptop gcpadman]# lxc-copy -n CN01 -N CN02
 
-  Let us check list all containers 
+  Let us check all containers
 
              [root@gcpadman-laptop gcpadman]# lxc-ls -f
              NAME       STATE   AUTOSTART GROUPS IPV4                          IPV6 
@@ -243,15 +243,15 @@ Before lxc-copy container must be stopped else you will get error, check the exa
              guru-clone STOPPED 0         -      -                             -    
              guru01     STOPPED 0         -      -                             -    
 
-Note : Please read all the man pages. These commands are documented in man pages and has got detailed explanation. 
+Note: Please read all the man pages. These commands are documented in man pages and have got a detailed explanation. 
 
 ##Cgroup 
 
 * Now, let us learn how to define resource to LXC like what we use to do in Virtualbox, XEN and KVM
 
-  In case of LXC it is managed using **cgroups**. 
+  In the case of LXC, it is managed using **cgroups**. 
 
-  Cgroup can be used to limit container memory limits, cpu usage in terms of cores and shares, and swap file usage.
+  Cgroup can be used to limit container memory limits, CPU usage in terms of cores and shares, and swap file usage.
 
   Let us check the memory usage of our container CN01. To test this I am using stress tool to generate CPU and Memory load on our container CN01:
 
@@ -260,7 +260,7 @@ Note : Please read all the man pages. These commands are documented in man pages
             root@CN01:~# stress --vm 2 --vm-bytes 1G --timeout 1000s 
             stress: info: [1755] dispatching hogs: 0 cpu, 0 io, 2 vm, 0 hdd
    
-   * Check the Memory usage using lxc-info command as below;
+   * Check the Memory usage using the lxc-info command as below;
 
             [root@gcpadman-laptop ~]# lxc-info -n CN01 -S
             CPU use:        1133.56 seconds
@@ -295,7 +295,7 @@ Now I have started "stress" in CN01 and let us check memory usage;
   
 Now memory usage has been limited to 500MB even if stress program is running to consume 1GB memory.
 
-  *  All these information is in /sys fs of the controller. Please do some research;
+  *  All this information is in /sys-fs of the controller. Please do some research;
 
             [root@gcpadman-laptop lxc]# ls -l  /sys/fs/cgroup/memory/lxc | grep ^d
             drwxr-xr-x 2 root root 0 Aug  2 20:10 CN01
@@ -357,7 +357,7 @@ These shares are not linked to any physical quantity but instead just represent 
 Once you've changed the cgroup limits in the config file, you'll need to shutdown and restart the container for the changes to take effect.
 
 
-For demonstration purpose, I am going to use two Containers WWW-Production and WWW-Development. The WWW-Production server should be given more resource as compared to WWW-Development. Let us try to achieve this and do some load test :) 
+For demonstration purposes, I am going to use two Containers WWW-Production and WWW-Development. The WWW-Production server should be given more resources as compared to WWW-Development. Let us try to achieve this and do some load test :) 
 
       Both the container are running 
 
@@ -365,7 +365,7 @@ For demonstration purpose, I am going to use two Containers WWW-Production and W
           WWW-Development RUNNING 0         -      192.168.122.176 -    
           WWW-Production  RUNNING 0         -      192.168.122.200 -    
 
-      Running above stress command on both the containers. Both are using same amount of CPU and we do not want that. We like to give more CPU share to production Container
+      Running above stress command on both the containers. Both are using the same amount of CPU and we do not want that. We like to give more CPU share to production Container
 
           Container                   CPU          CPU          CPU          BlkIO        Mem       KMem
           Name                       Used          Sys         User          Total       Used       Used
@@ -374,7 +374,7 @@ For demonstration purpose, I am going to use two Containers WWW-Production and W
           TOTAL 2 of 2             481.71       142.42       340.27      278.43 MB    1.51 GB    6.68 MB
  
 
-      No let us assign core 0 to Dev and core 0 to 3 to Production Container
+      Now let us assign core 0 to Dev and core 0 to 3 to Production Container
 
           [root@gcpadman-laptop lxc]#lxc-cgroup -n WWW-Production cpuset.cpus 0,3
           [root@gcpadman-laptop lxc]#lxc-cgroup -n WWW-Development cpuset.cpus 0
@@ -441,7 +441,7 @@ For demonstration purpose, I am going to use two Containers WWW-Production and W
 
 ###Note: 
 
-       Do not consider numbers between before and after results. Compare amount of %usage difference between tow outputs. There is a huge difference in Block IO and I have limited the memory to WWW-Development 
+       Do not consider numbers between before and after results. Compare the amount of %usage difference between two outputs. There is a significant difference in Block IO and I have limited the memory to WWW-Development 
 
 
    * Container Autostart 
@@ -473,7 +473,7 @@ For demonstration purpose, I am going to use two Containers WWW-Production and W
            [root@gcpadman-laptop lib]# echo $?
            0
 
-           - Check availabality of sdb1 in CN01
+           - Check availability of sdb1 in CN01
            
            root@CN01:~# ls -l /dev/sdb1 
            brw-r----- 1 root root 8, 17 Aug  3 14:29 /dev/sdb1
@@ -482,9 +482,7 @@ For demonstration purpose, I am going to use two Containers WWW-Production and W
            root@CN01:~# df -hP /mnt
            Filesystem      Size  Used Avail Use% Mounted on
            /dev/sdb1       3.8G   11M  3.8G   1% /mnt
-
-
-                    
+                   
             
 
    * Static DHCP IP to the guest 

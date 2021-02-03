@@ -7,7 +7,7 @@ Docker, previously called dotCloud, was started as a side project and only open-
 What is the difference between VM like XEN, KVM, VMware, etc..? 
 XEN, KVM, VMware, etc.. need hypervisor whereas LXC do not use any hypervisor which reduces the footprint of LXC. Deployment time for LXC is very very less as compared to VM. We can go on and on ..But as an administrator now you know you need less resources and time to run an LXC container. So that is good news and after reading the above explanation about docker, sysadmin should be more interested in learning container as compared to docker :+1:
 
-![](file:///home/gurucp/Downloads/LXC_dia_01.jpg)
+
 #docker run bash
 This means you will run one application. Normally docker will not have init/upstart available...
 ***
